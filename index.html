@@ -86,9 +86,15 @@
     <script>
     (async () => {
         const box = document.querySelector('#downloads');
-        const response = await fetch('./downloads.json', {cache:'no-cache'});
-        if (!response.ok) return;
-        const data = await response.json();
+        async function readCounts(url) {
+            const response = await fetch(url, {cache:'no-cache', signal:window.AbortSignal?.timeout?.(6000), credentials:'omit'});
+            if (!response.ok) throw Error('Unavailable');
+            return response.json();
+        }
+        const local = () => readCounts('./downloads.json');
+        const data = location.hostname === 'haruhilib.github.io'
+            ? await readCounts('https://raw.githubusercontent.com/haruhilib/haruhilib.github.io/main/downloads.json').catch(local)
+            : await local();
         let sum = 0;
         function count(key) {
             const n = data[key].total;
