@@ -4,7 +4,7 @@
 
 ## 首次启用与发布
 
-- 目前仅开发分支 push 时运行。合并后默认分支才可手动运行和每六小时定时同步（UTC 每六小时第 17 分钟）。合并前请核对 Pages 发布方式。GitHub Actions 默认令牌的提交可能不会触发 Pages 重建，需在发布前配置 Pages 刷新或独立数据源。
+- 正式任务按北京时间 02:17、08:17、14:17、20:17 计划运行，实际启动可能延迟。换版后可在 Actions 选择 Lanzou totals → Run workflow → main 手动同步。首页打开时优先读取 GitHub Raw 上的 main/downloads.json，缓存可能短暂延迟。访问失败时使用最近一次 Pages 发布的站内副本，数值可能较旧。若两者都失败，下载链接依然可用。排查时对照 main 的 downloads.json 和最近成功的 Actions 日志。
 - LANZOU_COOKIE 仅存 Actions Secret。会话可能具备整个网盘的权限，限制仓库写权限，审核工作流和脚本，切勿开启调试或输出请求。失效后在原设置更新密钥，重跑最新任务。
 - 已设置 LANZOU_ARCHIVE_ID，指向根目录 HaruhiEPUB-Archive。不要将归档目录分享出去。实验目录 CountTest1214A/B 不参与统计。
 - 2026-12-14 实测三份同名 TXT 的 ID 不同。旧版移入归档后 ID、计数和分享地址不变，两份同名旧版可共存。回收站未显示次数，单独还原后测试文件回到根目录并保留 ID 和计数。此结果不保证所有历史文件可恢复。
