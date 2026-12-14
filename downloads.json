@@ -21,9 +21,9 @@
   "02-h": {
     "current": "1b29ea85b23097cdd7da6031",
     "history": 0,
-    "total": 61,
+    "total": 62,
     "versions": {
-      "1b29ea85b23097cdd7da6031": 33,
+      "1b29ea85b23097cdd7da6031": 34,
       "4e7ad647f32550e2ae9e3913": 27,
       "fa359a9b933c0450f881ff76": 1
     }
@@ -43,9 +43,9 @@
   "03-h": {
     "current": "38479ef43778dd77590e8c19",
     "history": 0,
-    "total": 49,
+    "total": 50,
     "versions": {
-      "38479ef43778dd77590e8c19": 49
+      "38479ef43778dd77590e8c19": 50
     }
   },
   "03-v": {
@@ -143,9 +143,9 @@
   "08-h": {
     "current": "367bb5382783ae21bf2346c7",
     "history": 0,
-    "total": 53,
+    "total": 54,
     "versions": {
-      "367bb5382783ae21bf2346c7": 26,
+      "367bb5382783ae21bf2346c7": 27,
       "88927088054feaa01ed172fe": 27
     }
   },
@@ -268,7 +268,7 @@
   "special": {
     "current": "eae9704c5a69b02c8899b36d",
     "history": 0,
-    "total": 77,
+    "total": 78,
     "versions": {
       "2717b064cff89fa3df680e43": 3,
       "39400dfd150cbed8eca59e6f": 0,
@@ -278,7 +278,7 @@
       "d8102ac97f2ce6336559e529": 0,
       "e50de214ff5a59eab8e5997b": 2,
       "e85945a235c9d80d8df3bf37": 0,
-      "eae9704c5a69b02c8899b36d": 68,
+      "eae9704c5a69b02c8899b36d": 69,
       "f6ba9c3deffcd2e3c893254b": 0,
       "fb4cd6ab270aca9db6e49e92": 0
     }
