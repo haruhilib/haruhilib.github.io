@@ -1,0 +1,39 @@
+name: Isolated Lanzou version test
+on:
+  push:
+    branches: [codex/lanzou-counts]
+    paths: ['.github/workflows/version-test.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify three real versions without writing any data
+        env:
+          SESSION: ${{ secrets.LANZOU_COOKIE }}
+        run: |
+          cd tools
+          python3 - <<'PY'
+          import counts as c
+          live, archive = c.listing(14385761), c.listing(14385762)
+          assert len(live)==1 and len(archive)==2
+          assert all(name=='CountProbe1214.txt' for name,n in (*live.values(),*archive.values()))
+          def resource(name):
+              assert name=='CountProbe1214.txt'
+              return 'probe'
+          c.resource=resource
+          a,b=sorted(archive,key=int)
+          assert archive[a][1]>=1
+          one=c.merge({},{a:archive[a]}, {})
+          two=c.merge(one,{b:archive[b]}, {a:archive[a]})
+          three=c.merge(two,live,archive)
+          assert len(three['probe']['versions'])==3
+          assert c.merge(three,live,archive)==three
+          assert three['probe']['total']==sum(n for name,n in (*live.values(),*archive.values()))
+          print('Live versions: 1. Archived: 2. Repeat stable. Total:',three['probe']['total'])
+          PY

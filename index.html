@@ -75,6 +75,48 @@
     <h2>资源目录</h2>
     <p>中文 <a href="https://lukewang.lanzouc.com/b01i602zed" target="_blank" rel="noopener">蓝奏云</a> <a
             href="https://cf-pan.acgdmzy.com/s/ndbCK" target="_blank" rel="noopener">轻书架网盘</a></p>
+    <details id="downloads" hidden>
+        <summary>中文 EPUB 下载统计</summary>
+        <small>蓝奏云后台记录，含已登记的旧版，不含 README。未找回的历史下载未计入。</small>
+        <table style="width:100%;text-align:right;font-variant-numeric:tabular-nums">
+            <thead><tr><th scope="col">资源</th><th scope="col">直排</th><th scope="col">横排</th><th scope="col">合计</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </details>
+    <script>
+    (async () => {
+        const box = document.querySelector('#downloads');
+        async function readCounts(url) {
+            const response = await fetch(url, {cache:'no-cache', signal:window.AbortSignal?.timeout?.(6000), credentials:'omit'});
+            if (!response.ok) throw Error('Unavailable');
+            return response.json();
+        }
+        const local = () => readCounts('./downloads.json');
+        const data = location.hostname === 'haruhilib.github.io'
+            ? await readCounts('https://raw.githubusercontent.com/haruhilib/haruhilib.github.io/main/downloads.json').catch(local)
+            : await local();
+        let sum = 0;
+        function count(key) {
+            const n = data[key].total;
+            if (!Number.isSafeInteger(n) || n < 0) throw Error('Invalid count');
+            sum += n;
+            return n;
+        }
+        function row(values) {
+            const tr = box.querySelector('tbody').insertRow();
+            for (const value of values) tr.insertCell().textContent = value;
+        }
+        for (let i = 1; i <= 13; i++) {
+            const id = String(i).padStart(2, '0');
+            const v = count(id+'-v'), h = count(id+'-h');
+            row(['第'+i+'卷', v, h, v+h]);
+        }
+        row(['秘话', '—', '—', count('special')]);
+        row(['观测', '—', '—', count('fanbook')]);
+        box.querySelector('summary').textContent = '中文 EPUB 累计下载 '+sum.toLocaleString('zh-CN')+' 次 · 查看明细';
+        box.hidden = false;
+    })().catch(() => console.warn('下载统计暂不可用'));
+    </script>
     <p>日本語 <a href="https://lukewang.lanzouc.com/b01i609uij" target="_blank" rel="noopener">蓝奏云</a></p>
     <p style="display: none;"><a href="https://pan.baidu.com/s/1NYQOqliU70J7wK0bYH8MPg?pwd=aeby" target="_blank"
             rel="noopener">百度网盘备用链接</a><span class="meta">不保证最新</span></p>
