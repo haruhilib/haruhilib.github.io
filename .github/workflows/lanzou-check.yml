@@ -1,0 +1,48 @@
+name: Lanzou read-only check
+on:
+  push:
+    branches: [codex/lanzou-counts]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check file list without logging response data
+        env:
+          SESSION: ${{ secrets.LANZOU_COOKIE }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request as u, urllib.parse as p, urllib.error as e
+          class Direct(u.HTTPRedirectHandler):
+              def redirect_request(self,*args): return None
+          client = u.build_opener(Direct)
+          cookie = os.getenv('SESSION','').strip()
+          print('Authenticated probe' if cookie else 'Anonymous connectivity probe')
+          seen = set()
+          for page in range(1,101):
+              data = p.urlencode(dict(task=5,folder_id=14231183,pg=page)).encode()
+              headers = {'Referer':'https://pc.woozooo.com/mydisk.php','User-Agent':'Mozilla/5.0','X-Requested-With':'XMLHttpRequest'}
+              if cookie: headers['Cookie'] = cookie
+              try:
+                  with client.open(u.Request('https://pc.woozooo.com/doupload.php',data,headers),timeout=15) as res:
+                      print('HTTP', res.status)
+                      doc = json.load(res)
+              except e.HTTPError as err: raise SystemExit('HTTP '+str(err.code)) from None
+              except ValueError: raise SystemExit('Unexpected format or invalid session') from None
+              except Exception: raise SystemExit('Connection failed') from None
+              if not isinstance(doc,dict): raise SystemExit('Unexpected schema')
+              print('JSON response. List field present:',isinstance(doc.get('text'),list))
+              if not cookie: break
+              if str(doc.get('zt'))!='1': raise SystemExit('Login or schema check failed')
+              if str(doc.get('info'))=='0': break
+              items=doc.get('text')
+              if not isinstance(items,list) or not items: raise SystemExit('Incomplete page')
+              for item in items:
+                  key=str(item.get('id'))
+                  if key in seen or not key.isdecimal() or not str(item.get('downs')).isdecimal(): raise SystemExit('Invalid file ID or count')
+                  seen.add(key)
+          else: raise SystemExit('Page limit')
+          if cookie and not seen: raise SystemExit('Empty folder')
+          if cookie: print('Verified count fields:',len(seen))
+          PY
