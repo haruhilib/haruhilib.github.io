@@ -157,11 +157,11 @@
   "08-h": {
     "current": "8c37e320658aa548dcaafe14",
     "history": 0,
-    "total": 60,
+    "total": 61,
     "versions": {
       "367bb5382783ae21bf2346c7": 29,
       "88927088054feaa01ed172fe": 27,
-      "8c37e320658aa548dcaafe14": 4
+      "8c37e320658aa548dcaafe14": 5
     }
   },
   "08-v": {
@@ -201,10 +201,10 @@
   "10-h": {
     "current": "1b6274c0abae0083ada06cb0",
     "history": 0,
-    "total": 57,
+    "total": 58,
     "versions": {
       "08de40c12eb48127cd4fb300": 28,
-      "1b6274c0abae0083ada06cb0": 4,
+      "1b6274c0abae0083ada06cb0": 5,
       "d55d9884fc09506860cda056": 25
     }
   },
@@ -223,10 +223,10 @@
   "11-h": {
     "current": "899a87a0db791593ad07c0dc",
     "history": 0,
-    "total": 63,
+    "total": 64,
     "versions": {
       "21867bbac3813d9ce13162e5": 30,
-      "899a87a0db791593ad07c0dc": 5,
+      "899a87a0db791593ad07c0dc": 6,
       "a0330e8246dd421b2eb01981": 28
     }
   },
@@ -245,9 +245,9 @@
   "12-h": {
     "current": "62640f888756843ac71cf7ef",
     "history": 0,
-    "total": 61,
+    "total": 62,
     "versions": {
-      "62640f888756843ac71cf7ef": 6,
+      "62640f888756843ac71cf7ef": 7,
       "66db810d03074b180c158f0f": 55
     }
   },
@@ -266,10 +266,10 @@
   "13-h": {
     "current": "ff62a41b6a5bab1c44d6e7a4",
     "history": 0,
-    "total": 73,
+    "total": 74,
     "versions": {
       "37a218f84a5d6a41b79f3f7f": 68,
-      "ff62a41b6a5bab1c44d6e7a4": 5
+      "ff62a41b6a5bab1c44d6e7a4": 6
     }
   },
   "13-v": {
@@ -286,21 +286,21 @@
   "fanbook": {
     "current": "204cf8701c14fe827e37fe89",
     "history": 0,
-    "total": 65,
+    "total": 66,
     "versions": {
-      "204cf8701c14fe827e37fe89": 7,
+      "204cf8701c14fe827e37fe89": 8,
       "414c5aa1c9e3dd2be5cc3185": 58
     }
   },
   "special": {
     "current": "6161dfeb4b795cd5eae889a6",
     "history": 0,
-    "total": 85,
+    "total": 86,
     "versions": {
       "2717b064cff89fa3df680e43": 3,
       "39400dfd150cbed8eca59e6f": 0,
       "4663ba630778ac6111921064": 3,
-      "6161dfeb4b795cd5eae889a6": 7,
+      "6161dfeb4b795cd5eae889a6": 8,
       "bfccd35f93fee68909937fb0": 1,
       "c1f51d99ea4d889702a2eab8": 0,
       "d8102ac97f2ce6336559e529": 0,
