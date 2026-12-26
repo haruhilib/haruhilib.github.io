@@ -2,10 +2,10 @@
   "01-h": {
     "current": "17d508e190372f5f3480dbde",
     "history": 0,
-    "total": 109,
+    "total": 111,
     "versions": {
       "0112976e4dbaf73db75dc97b": 9,
-      "17d508e190372f5f3480dbde": 19,
+      "17d508e190372f5f3480dbde": 21,
       "475701fed7c5b2e21f800e8f": 68,
       "555383043e0b4a158421285a": 1,
       "90f05aaa2fc2abdd55fbcb6e": 12
@@ -338,10 +338,10 @@
   "13-h": {
     "current": "2ae50b607d0331de9a3fd9fb",
     "history": 0,
-    "total": 99,
+    "total": 101,
     "versions": {
       "2261bdda9564387975aee190": 5,
-      "2ae50b607d0331de9a3fd9fb": 16,
+      "2ae50b607d0331de9a3fd9fb": 18,
       "37a218f84a5d6a41b79f3f7f": 68,
       "c20c111528f56f28639ddebf": 1,
       "ff62a41b6a5bab1c44d6e7a4": 9
@@ -364,9 +364,9 @@
   "fanbook": {
     "current": "204cf8701c14fe827e37fe89",
     "history": 0,
-    "total": 87,
+    "total": 88,
     "versions": {
-      "204cf8701c14fe827e37fe89": 29,
+      "204cf8701c14fe827e37fe89": 30,
       "414c5aa1c9e3dd2be5cc3185": 58
     }
   },
