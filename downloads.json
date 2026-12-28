@@ -127,10 +127,10 @@
   "05-v": {
     "current": "33c52b4316975db90539a7a3",
     "history": 0,
-    "total": 71,
+    "total": 72,
     "versions": {
       "18292251a2faf0bf48de8b1a": 3,
-      "33c52b4316975db90539a7a3": 10,
+      "33c52b4316975db90539a7a3": 11,
       "606c3c3b9310b2d889df1a29": 7,
       "64f157b29e13731244de52b0": 2,
       "929cc59c9c3c3e403f7194af": 21,
@@ -156,11 +156,11 @@
   "06-v": {
     "current": "44e438ba6eb0ba8897d493a7",
     "history": 0,
-    "total": 70,
+    "total": 71,
     "versions": {
       "06a78904027bf01e9d7e586b": 1,
       "14e9df1849abc935b3b6681f": 3,
-      "44e438ba6eb0ba8897d493a7": 10,
+      "44e438ba6eb0ba8897d493a7": 11,
       "5b5a751346f5e4b16955f92f": 8,
       "7f7f83b6dd544d4a83c3ff1a": 6,
       "9df2f6f29c1dd96a328d80da": 25,
@@ -184,11 +184,11 @@
   "07-v": {
     "current": "2a772c27ec54a0a5ce49c09f",
     "history": 0,
-    "total": 74,
+    "total": 75,
     "versions": {
       "06cc49df84334677b9ed8a3c": 2,
       "0b542c681c3cca61bb3b6796": 21,
-      "2a772c27ec54a0a5ce49c09f": 9,
+      "2a772c27ec54a0a5ce49c09f": 10,
       "4bf5c723f1c4209706f46870": 0,
       "5bc4513fe95257fbb3df5609": 1,
       "a3f3069bfd4264f3de55d69d": 2,
@@ -212,9 +212,9 @@
   "08-v": {
     "current": "014f96097814a67165fb0bf9",
     "history": 0,
-    "total": 62,
+    "total": 63,
     "versions": {
-      "014f96097814a67165fb0bf9": 8,
+      "014f96097814a67165fb0bf9": 9,
       "2e14288c946cdb74e37b29e7": 1,
       "301d79a504bbf83dbec8919a": 5,
       "38b88be2cb831473f0a3120f": 1,
