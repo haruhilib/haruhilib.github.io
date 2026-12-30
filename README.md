@@ -14,13 +14,15 @@
 - 《观测》由轻之国度翻译、修图。《秘话》重译了《Rainy Day》，补全其余译文及图片。
 - 日文资料包括正篇全 13 卷与《観測》的 EPUB，以及第 1 至 11 卷和部分相关书籍的扫图。
 
-最新版本、修订记录和阅读器设置见[项目主页](https://haruhilib.github.io/)。
+最后更新日期、修订记录和阅读器设置见[项目主页](https://haruhilib.github.io/)。
 
 ## 勘误
 
-请发邮件至 [haruhilib@gmail.com](mailto:haruhilib@gmail.com)，主题注明【EPUB勘误】。请附上卷名、版本、直排或横排、章节及出错位置附近的文字。遇到排版问题时，也请注明阅读器和设备型号。
+请发邮件至 [haruhilib@gmail.com](mailto:haruhilib@gmail.com)，主题注明【EPUB勘误】。请附上卷名、下载日期（如记得）、直排或横排、章节及出错位置附近的文字。遇到排版问题时，也请注明阅读器和设备型号。
 
 ## 网站维护
+
+自 2026.12.30 起以发布日期标记更新，保留此前的版本号。维护时在 `index.html` 的 `#revision-records` 顶部添加一条记录，时间使用 `<time class="revision-date" datetime="2026-12-30">2026.12.30</time>`，页首自动读取该日期。正文写明修订卷目，并在 `li` 上用 `data-volumes="1,5,6"` 记录卷号，全系列用 `all`。仅更新网页时注明未改动 EPUB，省略该属性。
 
 本仓库存放静态网站源码。蓝奏云的版本归档、统计同步和异常处理见[下载统计维护说明](DOWNLOADS.md)。轻书架网盘的累计次数和统计日期在 index.html 的 qingshujia-count 处手动更新。
 
