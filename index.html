@@ -78,9 +78,7 @@
     <hr />
 
     <p class="latest-revision">
-        <strong>最新修订日期：</strong>
-        <time id="latest-revision-date"></time>
-        　<strong>版本：</strong><span id="latest-revision-version"></span>
+        <strong>最后更新：</strong><time id="latest-revision-date"></time>
     </p>
 
     <p>haruhilib 是我主导维护、多位协作者共同参与的《凉宫春日系列》轻小说中文 EPUB 项目。这套小说（<span lang="ja">涼宮ハルヒシリーズ</span>）由谷川流创作、伊东杂音绘制插图。从《凉宫春日的忧郁》到《凉宫春日的剧场》，正篇全 13 卷都已重制，另有《观测》和《秘话》。初次接触这个系列的读者，可以先看<a href="#reading-order">书目与阅读顺序</a>。</p>
@@ -178,6 +176,11 @@
     <details>
         <summary>修订记录</summary>
         <ul id="revision-records">
+            <li data-volumes="all">
+                <time class="revision-date" datetime="2026-12-30">2026.12.30</time>本次修订：全系列（重点修订第 1 至 6 卷）。<br>
+                感谢热心读者的来信勘误。本次更新补回了《动摇》〈Live Alive〉篇末此前误删的过场段落，按反馈对照日文原版修正了前五卷的三十余处错漏译，同时将全系列的“蟋蟀（カマドウマ）”统一为“灶马”，并将各类毫米表述统一规范为“毫米”。<br>
+                即日起进入全系列译文持续修订阶段，版本号改用发布日期，以便对照最新状态。
+            </li>
             <li><time class="revision-date" datetime="2026-12-18">20261218</time><span
                     class="revision-version">v3.3.0</span>祝大家消失日快乐，在消失日为大家带来一次小更新。首先修正了部分篇章标题台角过于放飞自我的“意译”与错译，其次补全了日文实体书有的＜初出＞部分。然后是重磅部分：我们对《忧郁》全卷与《雪山症候群》的译文进行了全面精校，修正了不少原文的错误。如果顺利的话，后续全系列的精校文章都会逐步放出，敬请期待。</li>
             <li><time class="revision-date" datetime="2026-12-14">20261214</time><span
@@ -208,19 +211,11 @@
     <p class="footnote">特别感谢：<a href="https://haruyuki.cn" target="_blank" rel="noopener">凉宫春日应援团</a>与其下<a href="https://haruyuki.cn/download/" target="_blank" rel="noopener">凉宫春日资源站</a>。</p>
 
     <script>
-        const latestRevision = document.querySelector("#revision-records li");
-        if (latestRevision) {
-            const date = latestRevision.querySelector("time");
-            const version = latestRevision.querySelector(".revision-version");
-
-            if (date) {
-                document.querySelector("#latest-revision-date").textContent = date.textContent;
-                document.querySelector("#latest-revision-date").dateTime = date.dateTime;
-            }
-
-            if (version) {
-                document.querySelector("#latest-revision-version").textContent = version.textContent;
-            }
+        const latestDate = document.querySelector("#revision-records li time[datetime]");
+        if (latestDate) {
+            const headerDate = document.getElementById("latest-revision-date");
+            headerDate.dateTime = latestDate.dateTime;
+            headerDate.textContent = latestDate.dateTime.replace(/-/g, ".");
         }
     </script>
 
